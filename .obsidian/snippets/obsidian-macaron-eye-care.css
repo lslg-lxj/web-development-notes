@@ -1,0 +1,210 @@
+/* =========================================================
+   Obsidian 护眼马卡龙主题配色
+   风格：奶油米白 + 鼠尾草绿 + 雾霾蓝 + 蜜桃 + 薰衣草
+   特点：低饱和、柔和、长时间阅读不刺眼
+   ========================================================= */
+
+body {
+  /* 主色：低饱和护眼色 */
+  --kb-accent: #8FAF9A;
+  --kb-link: #7398A6;
+  --kb-link-hover: #668C78;
+
+  /* H1 ~ H6：柔和马卡龙色 */
+  --kb-h1: #B77C82;   /* 柔和豆沙粉 */
+  --kb-h2: #B89268;   /* 奶茶杏 */
+  --kb-h3: #A99B68;   /* 柔和芥末 */
+  --kb-h4: #789B82;   /* 鼠尾草绿 */
+  --kb-h5: #7398A6;   /* 雾霾蓝 */
+  --kb-h6: #9A82A6;   /* 灰紫 */
+
+  --kb-code-bg: rgba(120, 140, 130, 0.10);
+  --kb-border: rgba(100, 115, 105, 0.22);
+}
+
+/* ---------- 1. 彩色标题 ---------- */
+.markdown-preview-view h1,
+.cm-editor .cm-header-1 {
+  color: var(--kb-h1);
+}
+
+.markdown-preview-view h2,
+.cm-editor .cm-header-2 {
+  color: var(--kb-h2);
+}
+
+.markdown-preview-view h3,
+.cm-editor .cm-header-3 {
+  color: var(--kb-h3);
+}
+
+.markdown-preview-view h4,
+.cm-editor .cm-header-4 {
+  color: var(--kb-h4);
+}
+
+.markdown-preview-view h5,
+.cm-editor .cm-header-5 {
+  color: var(--kb-h5);
+}
+
+.markdown-preview-view h6,
+.cm-editor .cm-header-6 {
+  color: var(--kb-h6);
+}
+
+.markdown-preview-view h1,
+.markdown-preview-view h2,
+.markdown-preview-view h3,
+.markdown-preview-view h4,
+.markdown-preview-view h5,
+.markdown-preview-view h6 {
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- 2. 内部链接：柔和蓝绿 ---------- */
+.markdown-preview-view a.internal-link,
+.cm-hmd-internal-link {
+  color: var(--kb-link);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.markdown-preview-view a.internal-link:hover,
+.cm-hmd-internal-link:hover {
+  color: var(--kb-link-hover);
+  text-decoration: underline;
+}
+
+/* ---------- 3. 外部链接 ---------- */
+.markdown-preview-view a.external-link {
+  color: var(--kb-link);
+}
+
+/* ---------- 4. 行内代码：淡绿色背景 ---------- */
+.markdown-preview-view code,
+.cm-inline-code {
+  background: rgba(143, 175, 154, 0.12);
+  border: 1px solid rgba(143, 175, 154, 0.25);
+  border-radius: 5px;
+  padding: 0.12em 0.35em;
+  font-family: var(--font-monospace);
+  font-size: 0.92em;
+}
+
+/* ---------- 5. 代码块：低对比度护眼 ---------- */
+.markdown-preview-view pre,
+.markdown-rendered pre {
+  border: 1px solid var(--kb-border);
+  border-radius: 9px;
+  padding: 1em 1.1em;
+  overflow-x: auto;
+}
+
+.markdown-preview-view pre code,
+.markdown-rendered pre code {
+  font-family: var(--font-monospace);
+  font-size: 0.92em;
+  line-height: 1.65;
+}
+
+/* ---------- 6. 引用块 ---------- */
+.markdown-preview-view blockquote {
+  border-left: 4px solid var(--kb-accent);
+  background: rgba(143, 175, 154, 0.08);
+  border-radius: 0 7px 7px 0;
+  padding: 0.65em 1em;
+  margin-left: 0;
+}
+
+/* ---------- 7. 标签：柔和胶囊 ---------- */
+.tag {
+  color: #6F8778;
+  background: rgba(143, 175, 154, 0.10);
+  border: 1px solid rgba(143, 175, 154, 0.28);
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 0.85em;
+}
+
+/* ---------- 8. Properties ---------- */
+.metadata-property {
+  border-radius: 6px;
+}
+
+.metadata-property-value {
+  color: var(--text-normal);
+}
+
+/* ---------- 9. 正文阅读体验 ---------- */
+.markdown-preview-view p {
+  line-height: 1.8;
+}
+
+.markdown-preview-view ul,
+.markdown-preview-view ol {
+  line-height: 1.75;
+}
+
+.markdown-preview-view li {
+  margin: 0.18em 0;
+}
+
+/* ---------- 10. 分割线 ---------- */
+.markdown-preview-view hr {
+  border: none;
+  border-top: 1px solid var(--kb-border);
+  margin: 2em 0;
+}
+
+/* ---------- 11. Callout ---------- */
+.callout {
+  border-radius: 9px;
+}
+
+/* ---------- 12. 图片 ---------- */
+.markdown-preview-view img {
+  border-radius: 8px;
+}
+
+/* ---------- 13. 表格 ---------- */
+.markdown-preview-view table {
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border: 1px solid var(--kb-border);
+  border-radius: 8px;
+}
+
+.markdown-preview-view th,
+.markdown-preview-view td {
+  padding: 0.55em 0.8em;
+  border-bottom: 1px solid var(--kb-border);
+}
+
+.markdown-preview-view th {
+  font-weight: 700;
+}
+
+.markdown-preview-view tr:last-child td {
+  border-bottom: none;
+}
+
+/* ---------- 14. 编辑器标题大小 ---------- */
+.cm-editor .cm-header-1 {
+  font-size: 1.65em;
+}
+
+.cm-editor .cm-header-2 {
+  font-size: 1.4em;
+}
+
+.cm-editor .cm-header-3 {
+  font-size: 1.2em;
+}
+
+/* ---------- 15. Mermaid ---------- */
+.markdown-preview-view .mermaid {
+  margin: 1em 0;
+}

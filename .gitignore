@@ -1,0 +1,15 @@
+# Obsidian 临时工作区
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 环境变量和敏感配置
+.env
+.env.*
+
+# 临时文件
+*.tmp
+*.temp
