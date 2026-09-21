@@ -12,7 +12,7 @@ tags:
 
 # 一、SPA页面不刷新的两种方式
 
-```
+```js
 const router = createRouter({
   history: createWebHashHistory(),
   // history: createWebHistory(),
@@ -24,7 +24,7 @@ const router = createRouter({
 > **“用什么方式来设计 URL，以及浏览器如何管理路由地址。”**
 
 Vue Router 常见的两种 URL 模式就是：
-```
+```js
 1. Hash 模式
 2. History 模式
 ```
@@ -38,7 +38,7 @@ http://localhost:5173/ 是网站地址。
 
 **Hash 中的 `#` 是什么意思？**
 例如：
-```
+```js
 http://localhost:5173/#/user
                        ↑
                       Hash
@@ -54,7 +54,7 @@ http://localhost:5173/#/user
 createWebHistory() 使用 History 模式。
 
 URL 会变得更加简洁：
-```
+```js
 http://localhost:5173/
 http://localhost:5173/about
 http://localhost:5173/user
@@ -65,25 +65,18 @@ History 模式为什么可以没有 `#`？
 因为它使用的是浏览器提供的： **History API**
 
 主要包括：
-```
+```js
 history.pushState()
 history.replaceState()
 history.back()
 history.forward()
 ```
 例如：
-```
+```js
 history.pushState({}, '', '/user')
 ```
-浏览器地址栏可以从：
-```
-/
-```
-变成：
-```
-/user
-```
-
+浏览器地址栏可以从：/
+变成：/user
 但是：**不会因为 `pushState()` 就自动刷新整个网页。**
 
 # 二、坑：History 模式的服务器配置问题
@@ -133,14 +126,14 @@ Vue Router
 所以 Hash 模式部署起来通常简单一些。
 
 ---
-## History 模式怎么解决？
+## History 模式的部署问题怎么解决？
 
 服务器需要配置：
 
 > **如果请求的路径不是一个真实存在的静态文件，就把请求交给 `index.html`。**
 
 例如：
-```
+```js
 /user
 /about
 /order
@@ -154,7 +147,7 @@ Vue Router
 
 例如：/user可能存在两种意义。
 后端路由
-```
+```js
 浏览器
  ↓
 服务器
@@ -168,7 +161,7 @@ Node.js
 
 比如：GET /api/users，服务器返回：
 
-```
+```js
 [
   {
     "id": 1,
@@ -181,7 +174,7 @@ Node.js
 
 ---
 Vue Router
-```
+```js
 浏览器
  ↓
 Vue Router
@@ -194,7 +187,6 @@ User.vue
 这是：**前端路由。**
 
 ---
-
 ## 为什么 SPA 能“不刷新”？
 
 SPA： **Single Page Application** 单页面应用
@@ -207,7 +199,7 @@ SPA： **Single Page Application** 单页面应用
 ---
 传统网站是什么样？
 
-```
+```js
 首页
  ↓
 点击用户中心
@@ -219,7 +211,7 @@ SPA： **Single Page Application** 单页面应用
 浏览器重新加载页面
 ```
 过程：
-```
+```js
 浏览器
    │
    │ 请求 /
@@ -245,7 +237,7 @@ index.html
 浏览器重新加载
 ```
 所以页面会有：
-```
+```js
 刷新
 白屏/加载
 重新解析 HTML
@@ -253,7 +245,7 @@ index.html
 ```
 
 Vue SPA 通常：
-```
+```js
 浏览器
  ↓
 第一次访问
@@ -267,7 +259,7 @@ index.html
 Vue 接管页面
 ```
 之后：
-```
+```js
 点击用户中心
  ↓
 Vue Router
@@ -279,13 +271,12 @@ Vue Router
 RouterView 替换内容
 ```
 
-注意： **没有重新请求整个 `index.html`。**
-所以用户感觉： “页面没有刷新。”
+因为**没有重新请求整个 `index.html`。**所以用户感觉： “页面没有刷新。”
 
 ---
-这里最关键的就是[[router-link,router-view]]`
+这里最关键的就是RouterView和RouterLink
 假设：App.vue
-```
+```js
 <template>
   <header>
     我的商城
@@ -302,27 +293,22 @@ RouterView 替换内容
   </main>
 </template>
 ```
-
-这里：<RouterView />，可以把它理解成：
-
-> **“页面组件应该显示在这里。”**
-
 ---
 点击首页
-```
+```js
 {
   path: '/',
   component: Home
 }
 ```
 那么：
-```
+```js
 RouterView
    ↓
 Home.vue
 ```
 页面：
-```
+```js
 ┌───────────────────────┐
 │ 我的商城              │
 │ 首页 | 用户 | 关于    │
@@ -333,7 +319,7 @@ Home.vue
 └───────────────────────┘
 ```
 点击用户
-```
+```js
 RouterView
    ↓
 从 Home.vue
@@ -343,7 +329,7 @@ RouterView
 User.vue
 ```
 页面：
-```
+```js
 ┌───────────────────────┐
 │ 我的商城              │
 │ 首页 | 用户 | 关于    │
@@ -357,11 +343,8 @@ User.vue
 整个浏览器页面没有重新加载。
 
 ---
-所以“不刷新”的真正原因是什么？
-
-不是： “Vue Router 让浏览器不刷新。”更准确地说，是：
-
-```
+所以“不刷新”的真正原因是什么？是：
+```js
 Vue Router
 +
 浏览器 History API / Hash 机制
@@ -373,7 +356,7 @@ RouterView
 
 共同实现了这种效果。
 尤其是：
-```
+```js
 RouterLink / router.push()
        ↓
 修改路由状态和 URL
@@ -385,23 +368,22 @@ RouterView 更新组件
 Vue 只更新需要变化的 DOM
 ```
 而不是：
-```
+```js
 重新请求 index.html
  ↓
 重新启动整个 Vue
  ↓
 重新渲染整个网页
 ```
-
 ---
 `RouterLink` 是非常关键的
-```
+```vue
 <RouterLink to="/user">
   用户中心
 </RouterLink>
 ```
 用户点击它。Vue Router 会接管这个点击行为。大致可以理解成：
-```
+```js
 点击 RouterLink
        ↓
 Vue Router 拦截
@@ -418,29 +400,13 @@ RouterView
        ↓
 更新页面
 ```
-
-所以： **SPA 里面不要把所有页面跳转都当成传统 `<a href>` 跳转。**
-Vue Router 提供：
-```
-<RouterLink to="/user">
-```
-或者：
-```
-router.push('/user')
-```
-
-来进行客户端路由导航。
-
----
 ## Hash 模式的完整过程
-假设：
-```
+```js
 history: createWebHashHistory()
 ```
 点击：用户中心
-URL：http://localhost:5173/#/user
-过程：
-```
+URL：http://localhost:5173/#/user  过程：
+```js
 点击
  ↓
 Vue Router
@@ -462,11 +428,12 @@ RouterView
 
 ## History 模式的完整过程
 
-假设：history: createWebHistory()
-点击：用户中心
-URL：http://localhost:5173/user
-过程：
+```js
+history: createWebHistory()
 ```
+点击：用户中心
+URL：http://localhost:5173/user  过程：
+```js
 点击
  ↓
 Vue Router
@@ -492,7 +459,7 @@ RouterView
 假设 History 模式：http://localhost:5173/user
 
 情况 A：从首页点击
-```
+```js
 首页
  ↓
 点击“用户”
@@ -507,7 +474,7 @@ RouterLink
  情况 B：浏览器地址栏输入 然后按 Enter。
 
 这时候浏览器会：
-```
+```js
 浏览器
  ↓
 请求服务器

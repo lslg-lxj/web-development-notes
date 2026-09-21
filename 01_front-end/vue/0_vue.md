@@ -7,4 +7,4 @@ Vue 是一个用于构建用户界面的渐进式 JavaScript 框架。
 - [[生命周期]]
 - [[Pinia]]
 - [[Axios]]
-- [[vue-router]]
+- [[00_vue-router]]
