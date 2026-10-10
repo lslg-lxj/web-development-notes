@@ -216,7 +216,7 @@ RouterLink 传 params
 
 **Note：params和query的区别**
 
-![[Pasted image 20260921173854.png]]
+![[vue-router基本用法-1.png]]
 
 ## 4. replace 属性
 某一次点击操作流程：
@@ -262,12 +262,12 @@ Vue Router 会给这个 `RouterLink` 添加一个激活状态 class。
 
 默认情况下常见的是：router-link-active
 以及更精确的：router-link-exact-active
-![[Pasted image 20260921175040.png]]
+![[vue-router基本用法-2.png]]
 
 自定义 active-class
-![[Pasted image 20260921175142.png]]
-![[Pasted image 20260921175155.png]]
-![[Pasted image 20260921175234.png]]
+![[vue-router基本用法-3.png]]
+![[vue-router基本用法-4.png]]
+![[vue-router基本用法-5.png]]
 
 **active-class 和 exact-active-class 的区别**
 假设：

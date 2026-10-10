@@ -3,5 +3,7 @@
   "attachmentFolderPath": "./assets",
   "alwaysUpdateLinks": true,
   "spellcheck": false,
-  "vimMode": false
+  "vimMode": false,
+  "promptDelete": false,
+  "useMarkdownLinks": false
 }
