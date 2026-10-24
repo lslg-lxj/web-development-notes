@@ -14,6 +14,8 @@ image-counter: 4
 ## vue2
 ![[proxy-1.png]]
 
+![proxy-1](assets/proxy-1.png)
+
 ![[proxy-2.png]]
 
 ![[proxy-3.png]]
