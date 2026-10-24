@@ -12,14 +12,14 @@ image-counter: 4
 # 一、监听对象的操作
 
 ## vue2
-![[proxy-1.png]]
+![proxy-1](assets/proxy-1.png)
 
 ![proxy-1](assets/proxy-1.png)
 
-![[proxy-2.png]]
+![proxy-2](assets/proxy-2.png)
 
-![[proxy-3.png]]
-![[proxy-4.png]]
+![proxy-3](assets/proxy-3.png)
+![proxy-4](assets/proxy-4.png)
 
 相关知识：
 - [[闭包]]
@@ -33,8 +33,8 @@ image-counter: 4
 ES6中，新增proxy类，要监听一个对象的相关操作，可以先创建一个代理对象
 之后对该对象的所有操作，都通过代理对象完成，代理对象可以监听对原对象的操作
 
-![[proxy-5.png]]
-![[proxy-6.png]]
+![proxy-5](assets/proxy-5.png)
+![proxy-6](assets/proxy-6.png)
 
 # 二、proxy
 
@@ -62,15 +62,15 @@ get(target, key, receiver) {
   // 自定义逻辑
 }
 ```
-![[proxy-7.png]]
+![proxy-7](assets/proxy-7.png)
 
-![[proxy-8.png]]
-![[proxy-9.png]]
+![proxy-8](assets/proxy-8.png)
+![proxy-9](assets/proxy-9.png)
 
 
 **Q：为什么必须写 return？**
-![[proxy-10.png]]
-![[proxy-11.png]]
+![proxy-10](assets/proxy-10.png)
+![proxy-11](assets/proxy-11.png)
 
 > undefined原因：get 捕获器没有返回属性值，所以读取表达式得到的是 undefined。
 
@@ -79,8 +79,8 @@ get(target, key, receiver) {
 **get的应用场景**
 1.读取属性时统一添加提示。
 2.拦截某个属性，并返回自定义值：
-![[proxy-12.png]]
-![[proxy-13.png]]
+![proxy-12](assets/proxy-12.png)
+![proxy-13](assets/proxy-13.png)
 
 **Note**：这只是改变读取结果，并不是真正的权限保护。原始对象仍然可能直接暴露密码。
 
@@ -93,10 +93,10 @@ set(target, key, value, receiver) {
   return true;
 }
 ```
-![[proxy-14.png]]
+![proxy-14](assets/proxy-14.png)
 
-![[proxy-15.png]]
-![[proxy-16.png]]
+![proxy-15](assets/proxy-15.png)
+![proxy-16](assets/proxy-16.png)
 
 区分:get 关注的是“读取什么”，而 set 关注的是“写入什么”。
 
@@ -110,20 +110,20 @@ ps:也可以直接返回 Reflect.set(target, key, value, receiver)，后面会�
 
 **set的应用场景**
 实现数据校验：这个机制可以用于表单校验、数据格式检查等场景。
-![[proxy-17.png]]
-![[proxy-24.png]]
+![proxy-17](assets/proxy-17.png)
+![proxy-24](assets/proxy-24.png)
 
 ## 3.deleteProperty捕获器：拦截属性删除
-![[proxy-18.png]]
-![[proxy-19.png]]
+![proxy-18](assets/proxy-18.png)
+![proxy-19](assets/proxy-19.png)
 
 ## 4.has捕获器：
-![[proxy-20.png]]
-![[proxy-21.png]]
+![proxy-20](assets/proxy-20.png)
+![proxy-21](assets/proxy-21.png)
 
 # 函数对象监听
-![[proxy-22.png]]
-![[proxy-23.png]]
+![proxy-22](assets/proxy-22.png)
+![proxy-23](assets/proxy-23.png)
 
 相关知识：
 [[函数]]

@@ -272,7 +272,7 @@ const promise = new Promise((resolve,reject)=>{});
 			console.log('失败的回调');
 		});
 ```
-![](promise-1.png)
+![promise-1](assets/promise-1.png)
 
 ## 5.Promise 模拟网络请求
 ```js
@@ -310,17 +310,17 @@ request
 # 四、promise细节
 ## 1.promise的resolve值
 1️⃣resolve的值可以是任意类型的值，包括基本类型、对象、数组、函数等
-![](promise-2.png)
+![promise-2](assets/promise-2.png)
 
-![](promise-3.png)
+![promise-3](assets/promise-3.png)
 
 2️⃣resolve的值也可以是一个promise对象
 **Note**：当前promise对象的状态会跟随传入的promise对象的状态而改变
-![](promise-4.png)        
+![promise-4](assets/promise-4.png)        
 3️⃣.resolve的值也可以是一个thenable对象（具有then方法的对象）
-![](promise-5.png)
+![promise-5](assets/promise-5.png)
 ## 2.promise的then方法
-![](promise-6.png)
+![promise-6](assets/promise-6.png)
 ### 第一部分：Promise 链式调用
 ```js
 const promise = new Promise((resolve, reject) => {
@@ -352,7 +352,7 @@ promise.then((res) => {
 ```
 
 注意：这里使用的仍然是最初的 `promise`，并不是第一部分中某个 `then()` 返回的新 Promise。
-![](promise-7.png)
+![promise-7](assets/promise-7.png)
 
 **第一步：创建 Promise 并调用 resolve()**
 ```js
@@ -500,10 +500,10 @@ resolve('异步操作成功的回调');
 > 例如，在某个完全独立的回调中发生的错误，不一定会被当前这条 Promise 链捕获。
 > 
 ## 3.promise的catch 方法
-![](promise-8.png)
-![](promise-9.png)
+![promise-8](assets/promise-8.png)
+![promise-9](assets/promise-9.png)
 ## 4.finally 方法
-![](promise-10.png)
+![promise-10](assets/promise-10.png)
 
 应用场景：
 - loading关闭
@@ -531,7 +531,7 @@ new Promise((resolve, reject) => {
 应用场景：
 1. 将一个普通值转换为promise对象 
 2. 将一个thenable对象转换为promise对象
-![](promise-11.png)
+![promise-11](assets/promise-11.png)
 reject方法的作用是将一个promise对象的状态变为rejected，并返回一个新的promise对象
 
 > [!NOTE]
@@ -553,7 +553,7 @@ Promise.all方法的参数是一个数组
 Promise.all方法的返回值是一个promise对象（将多个promise对象包装成一个新的promise对象）：
 1. 所有的promise对象都成功，返回一个新的promise对象，状态为fulfilled，返回值是一个数组，数组中包含所有promise对象的返回值，顺序与传入的promise对象的顺序一致
 2. 只要有一个promise对象失败，返回一个新的promise对象，状态为rejected，返回值是第一个失败的promise对象的返回值
-![](promise-12.png)
+![promise-12](assets/promise-12.png)
 
 应用场景：
       1. 多个异步请求，只有所有的请求都成功，才进行下一步操作
@@ -571,16 +571,16 @@ Promise.allSettled方法的返回值是一个数组，数组中包含所有promi
       2.只要有一个promise对象失败，返回一个新的promise对象，状态为fulfilled，返回值是一个数组，数组中包含所有promise对象的状态和返回值，顺序与传入的promise对象的顺序一致
 
 可以在返回对象中查看所有promise对象的状态和返回值，进行相应的处理
-![](promise-13.png)
+![promise-13](assets/promise-13.png)
 ## 4. Promise.race()
 竞速方法Promise.race
 最先决议的promise对象的状态和返回值作为race方法返回的promise对象的状态和返回值
 无论结果是成功还是失败，都会返回一个新的promise对象
-![](promise-14.png)
+![promise-14](assets/promise-14.png)
 
 ## 5.Promise.any方法
 只要有一个promise对象成功，返回一个新的promise对象(第一个成功的promise对象的决议状态和返回值)；只有所有的promise对象都失败，返回一个新的promise对象，状态为rejected，返回值是一个AggregateError对象，包含所有失败的promise对象的返回值
-![](promise-15.png)
+![promise-15](assets/promise-15.png)
 # 六、Promise的应用
 ## 1.Axios
 ```js
