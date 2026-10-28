@@ -228,5 +228,5 @@ const res2 = await requestData('url2' + res1);
 | 错误处理    | `.catch()`                | `try...catch`            |
 | 本质      | Promise                   | 仍然基于 Promise             |
 `async/await` 并没有取代 Promise。只是让 Promise 的使用方式更加直观。
-
+详细展开[ansyc_await](ansyc_await.md)
 
