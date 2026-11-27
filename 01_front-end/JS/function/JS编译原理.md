@@ -74,6 +74,12 @@ JavaScript 引擎（JavaScript Engine）是负责解析、编译和执行 JavaSc
 | SpiderMonkey   | Firefox                       |
 | JavaScriptCore | Safari                        |
 | Hermes         | React Native 常用引擎             |
+### **V8引擎**
+V8引擎是一个强大的JS引擎，解析，执行JavaScript代码
+V8是用C++编写的，用于node.js和chrome中
+V8可以独立运行，也可以嵌入到任何C++应用程序中
+
+
 # 二、JavaScript 编译执行的完整流程
 
 先建立一个整体框架。现代 V8 的执行流程可以简化为：
@@ -368,6 +374,9 @@ outer();
 接下来就要将 AST 转换成更接近机器执行的形式。
 在 V8 中，这个阶段非常重要的组件叫作：**Ignition（点火器）**
 它是 V8 的解释器，同时负责生成和执行字节码。
+
+字节码可以跨平台
+
 ### **1. 什么是字节码？**
 
 字节码（Bytecode）是一种介于高级语言和机器码之间的中间指令形式。
